@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko" class="js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월급쟁이부자들 | 당신이 부자가 되는 곳</title>
+<meta name="description" content="당신이 부자가 되는 곳, 월급쟁이부자들">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:#fff;color:#262626;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .topbar{position:sticky;top:0;z-index:10;background:#fff;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  .topbar img{height:20px}
+  .topbar nav{display:flex;gap:18px;font-size:14px;font-weight:500;color:#888}
+  .topbar nav a:hover{color:#262626}
+  .topbar nav .go{color:#c74248;font-weight:700}
+  main{max-width:808px;margin:0 auto;padding:0 24px 120px}
+  section{padding-top:112px}
+  section:first-child{padding-top:64px}
+  h1,h2{font-size:30px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
+  h3{font-size:22px;font-weight:700;margin-top:48px}
+  em{font-style:normal;color:#c74248}
+  p{margin-top:32px;font-size:22px;font-weight:600;line-height:1.42;letter-spacing:-.02em}
+  h2+p.list,p.list{font-size:19px;line-height:1.38}
+  ul{list-style:none;margin-top:14px;font-size:19px;font-weight:600;line-height:1.5;letter-spacing:-.02em}
+  ul li{padding:2px 0}
+  .photo{margin-top:48px;border-radius:8px;width:100%}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:40px}
+  .grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+  h4{font-size:19px;font-weight:700;color:#c74248;margin-top:36px}
+  .links{margin-top:40px;font-size:22px;font-weight:700;line-height:1.8}
+  .links a{display:table;border-bottom:2px solid #c74248}
+  .voices{margin-top:24px;padding:24px;border-radius:10px;background:#f8f7f5;display:grid;gap:16px}
+  .voice{background:#fff;padding:20px 16px 16px;text-align:center}
+  .voice img{width:92px;height:92px;border-radius:50%;margin:0 auto}
+  .voice p{margin-top:16px;font-size:19px;line-height:1.9}
+  .voice small{display:block;margin-top:6px;font-size:13px}
+  @media(max-width:760px){.voices{padding:12px}.voice p{font-size:16px;line-height:1.75}}
+  .mv{display:grid;grid-template-columns:130px 1fr;margin-top:40px}
+  .mv+.mv{margin-top:80px}
+  .mv-label b{display:block;font-size:22px;font-weight:700}
+  .mv-label span{display:block;margin-top:20px;font-size:16px;color:#777}
+  .mv strong{display:block;font-size:19px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
+  .mv .desc{margin-top:18px;font-size:15px;line-height:1.6;color:#6b6b6b}
+  @media(max-width:760px){.mv{grid-template-columns:1fr;gap:14px}.mv-label span{margin-top:2px}}
+  .iv{margin-top:28px;font-size:19px;line-height:1.5}
+  .iv b{display:block}
+  .iv a:hover b{color:#c74248}
+  .iv span{display:block;margin-top:4px;font-size:14px;color:#888}
+  #values h2{color:#c74248;font-size:22px}
+  #values h3{font-size:16px;margin-top:40px}
+  #values ul{margin-top:14px;font-size:14px;font-weight:500;line-height:1.55;color:#666}
+  #values ul li{padding:0}
+  #values summary{font-size:16px}
+  details{margin-top:14px}
+  summary{font-size:19px;font-weight:700;cursor:pointer}
+  summary::marker{color:#c74248}
+  footer{margin-top:120px;font-size:13px;color:#999;line-height:2}
+  @media(max-width:760px){
+    section{padding-top:80px} section:first-child{padding-top:40px}
+    h1,h2{font-size:25px} p{font-size:18px} ul,p.list,h2+p.list{font-size:16px}
+    .grid{grid-template-columns:1fr}
+  }
+  .topbar nav a.on{color:#262626;font-weight:700;border-bottom:2px solid #c74248}
+  .topbar nav a{padding:4px 0;border-bottom:2px solid transparent}
+  .js section[data-tab]{display:none}
+  .js section[data-tab].show{display:block}
+  .js section[data-tab].show.first{padding-top:56px}
+  .sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .sub button{font:inherit;font-size:14px;font-weight:600;color:#777;background:#f4f3f1;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+  .sub button.on{background:#c74248;color:#fff}
+  .js .pane{display:none}
+  .js .pane.show{display:block}
+  .pane h3{margin-top:32px}
+  @media(max-width:760px){
+    .topbar{height:auto;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 20px 0}
+    .topbar nav{width:100%;overflow-x:auto;white-space:nowrap;gap:18px;padding-bottom:8px}
+    .js section[data-tab].show.first{padding-top:32px}
+  }
+  .growth{background:radial-gradient(120% 80% at 50% 45%,#2a1113 0%,#0b0708 60%,#050404 100%);border-radius:16px;padding:52px 24px 40px;text-align:center;color:#fff}
+  .growth h2{font-size:28px}
+  .growth h2 span{display:inline-block;background:#fff;color:#161213;padding:2px 10px}
+  .growth .sub-copy{margin-top:12px;font-size:17px;font-weight:500;line-height:1.6;color:#e9e2e3}
+  .growth svg{display:block;width:100%;height:auto;margin-top:24px;font-family:inherit}
+  .growth dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px}
+  .growth dt{font-size:14px;color:#b9aeb0}
+  .growth dd{margin-top:4px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+  @media(max-width:760px){.growth{padding:36px 12px 28px}.growth h2{font-size:21px}.growth .sub-copy{font-size:14px}.growth dt{font-size:12px}.growth dd{font-size:19px}}
+  .cta{display:inline-block;margin-top:36px;background:#c74248;color:#fff;font-size:17px;font-weight:700;padding:15px 32px;border-radius:999px}
+  .cta:hover{background:#ff4d55}
+  .crew-title{text-align:center;line-height:1.45;margin-top:88px}
+  .crew{display:grid;gap:36px 10px;margin-top:36px}
+  .crew.big{grid-template-columns:1fr 1fr}
+  .crew.small{grid-template-columns:repeat(4,1fr);margin-top:56px}
+  .person{display:block}
+  .person img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#f4f3f1}
+  .crew.small img{aspect-ratio:3/2}
+  .person strong{display:block;margin-top:14px;font-size:14px;line-height:1.55}
+  .crew.small strong{font-size:13px}
+  .person:hover strong{color:#c74248}
+  .person span{display:block;margin-top:8px;font-size:12px;color:#777}
+  .person span b{color:#262626}
+  @media(max-width:760px){.crew.big{grid-template-columns:1fr}.crew.small{grid-template-columns:1fr 1fr;margin-top:36px}}
+  .links a.cta{display:inline-block;border-bottom:0;font-size:17px;line-height:1.4}
+  .faq{margin-top:40px}
+  .faq details{margin-top:0;border-bottom:1px solid #eee;padding:16px 0}
+  .faq summary{font-size:17px}
+  .faq ul{margin-top:10px;font-size:15px;font-weight:500;color:#666}
+  .steps{list-style:none;display:flex;align-items:center;justify-content:center;max-width:540px;margin:48px auto 0}
+  .steps li{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;text-align:center;font-size:17px;font-weight:700;line-height:1.35;color:#161213}
+  .steps li+li{margin-left:-2%}
+  .steps li:nth-child(1){width:18%;background:#ededed}
+  .steps li:nth-child(2){width:20%;background:#f8d9dc}
+  .steps li:nth-child(3){width:21.5%;background:#e58b91}
+  .steps li:nth-child(4){width:22.5%;background:#d5626c}
+  .steps li:nth-child(5){width:24%;background:#d1283c}
+  .note{margin-top:40px;font-size:14px;color:#777}
+  @media(max-width:760px){.steps li{font-size:12px}}
+  .fit{margin-top:40px;font-size:16px;line-height:1.7}
+  .fit>div:first-child{font-weight:700}
+  .fit u{text-decoration:none}
+  .fit ol{margin:24px 0 32px;padding-left:22px;font-weight:600;line-height:2}
+  .again{display:inline-block;margin-top:18px;padding:10px 20px;border-radius:999px;background:#f4f3f1;font-size:14px;font-weight:700}
+  .again:hover{color:#c74248}
+  .stages .lead,.stages b{display:block;margin-top:16px;font-size:15px}
+  .stages .lead{font-weight:500;line-height:1.7}
+  .stages a{color:#c74248;text-decoration:underline}
+  .stages ul{list-style:disc;padding-left:20px;line-height:1.7}
+  .stages li{padding:3px 0}
+  .qa .q{margin-top:22px;font-size:15px;font-weight:700}
+  .qa .q::before{content:"Q. ";color:#c74248}
+  .qa .a{margin-top:6px;font-size:15px;line-height:1.7;color:#666}
+  .qa .a a{color:#c74248;text-decoration:underline}
+  /* motion */
+  .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:#c74248;transform-origin:0 50%;transform:scaleX(0);z-index:20}
+  .topbar{transition:box-shadow .3s}
+  .topbar.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.07)}
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .steps li.rv{transform:scale(.4)}
+  .steps li.rv.in{transform:none;transition-timing-function:cubic-bezier(.3,1.6,.5,1)}
+  .person img,.grid img{transition:transform .5s ease,box-shadow .5s ease}
+  .person:hover img,.grid img:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.14)}
+  .cta{transition:transform .25s ease,box-shadow .25s ease,background .25s}
+  .cta:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(199,66,72,.35)}
+  .anim .growth .line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease .2s}
+  .anim .growth .area,.anim .growth .dots,.anim .growth .end{opacity:0;transition:opacity .8s ease 1.3s}
+  .anim .growth.play .line{stroke-dashoffset:0}
+  .anim .growth.play .area,.anim .growth.play .dots,.anim .growth.play .end{opacity:1}
+  .anim .pane.show li,.anim details[open]>:not(summary){animation:up .45s ease both}
+  .anim .pane.show li:nth-child(2){animation-delay:.06s}.anim .pane.show li:nth-child(3){animation-delay:.12s}
+  .anim .pane.show li:nth-child(4){animation-delay:.18s}.anim .pane.show li:nth-child(n+5){animation-delay:.24s}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media print{.rv{opacity:1;transform:none}}
+  .value{margin-top:56px}
+  .value h3{margin-top:0}
+  .rules-kicker{font-size:22px;font-weight:800;color:#c74248}
+  .rules-kicker+h3{margin-top:18px}
+  .hanja{display:flex;flex-wrap:wrap;gap:8px 34px;margin:28px 0 12px;padding-left:12px}
+  .hanja span{display:inline-block;font-family:"Apple SD Gothic Neo",serif;font-size:46px;font-weight:900;line-height:1.3;color:#e0454f;transform:rotate(12deg) skewX(-6deg);text-shadow:1px 1px 0 #9e2a31,2px 2px 0 #962730,3px 3px 0 #7d1f26,4px 4px 0 #6b1a20,5px 6px 8px rgba(0,0,0,.2);transition:transform .3s}
+  .hanja span:hover{transform:rotate(0) scale(1.15)}
+  h5{font-size:15px;font-weight:800;margin-top:30px}
+  #values ul.dot{list-style:disc;padding-left:20px;margin-top:8px;line-height:1.75}
+  @media(max-width:760px){.hanja{gap:6px 18px}.hanja span{font-size:34px}}
+  .rules-kicker~.value{margin-top:88px}
+  #env .rules-kicker+h3{margin-bottom:8px}
+  #env h5{font-size:19px;margin-top:52px;color:#c74248}
+  #env ul.dot{list-style:disc;padding-left:20px;margin-top:14px;font-size:16px;line-height:1.7}
+  #env ul.dot ul{list-style:circle;padding-left:24px;margin:2px 0 8px;font-size:15px;font-weight:500;color:#666}
+  .tech-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px;margin-top:72px}
+  .tech-head h3{margin-top:0}
+  .pill{background:#c74248;color:#fff;font-size:12px;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none}
+  .posts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 14px;margin-top:24px}
+  .post{display:block;color:inherit;text-decoration:none}
+  .post img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:#f2f2f2}
+  .post p{margin:12px 0 0;padding:0 4px;font-size:14px;font-weight:700;line-height:1.6;letter-spacing:-.01em;color:#333}
+  .post span{font-weight:400;color:#c74248;margin-right:4px}
+  .post:hover p{text-decoration:underline}
+  @media(max-width:860px){.posts{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.posts{grid-template-columns:1fr}}
+  #blog .crew-title{margin-top:24px}
+  #blog .crew.small+.wide{margin-top:96px}
+  #blog .wide h3{color:#111;font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .job{display:grid;grid-template-columns:1fr auto;gap:12px 16px;padding:26px 0;color:#2f353d;text-decoration:none}
+  .job b{font-size:19px;line-height:1.4;letter-spacing:-.01em}
+  .job em{font-style:normal;font-size:13px;color:#6b7280;padding-top:3px;white-space:nowrap}
+  .job span{grid-column:1/-1;display:flex;flex-wrap:wrap;row-gap:6px;font-size:14px;color:#4b5563}
+  .job i{font-style:normal;padding:0 10px;border-left:1px solid #e5e7eb}
+  .job i:first-child{padding-left:0;border-left:0}
+  .job:hover b{color:#c74248}
+  .join{text-align:center;color:#444}
+  .join-text{padding:32px 0 8px;font-size:16px;line-height:1.9}
+  .join-text>div+div{margin-top:28px}
+  .join-lead{font-size:22px;font-weight:700;line-height:1.6;color:#262626}
+  .join-logo{display:block;width:min(300px,70%);margin:20px auto 40px}
+  .join .cta{margin-top:40px}
+  @media(max-width:560px){.join-text{font-size:13px}.join-lead{font-size:17px}}
+  .news{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:start;background:#f6f7f9;border-radius:16px;padding:32px 24px}
+  .news h3{margin-top:0;font-size:19px;line-height:1.55}
+  .news h3 em{font-style:normal;color:#c74248}
+  .news-intro strong{display:block;margin-top:20px;font-size:15px}
+  .news-intro p{margin-top:16px;font-size:13px;font-weight:500;line-height:1.75;color:#555}
+  .news-intro .pill{display:inline-block;margin-top:20px}
+  .news-card{color:inherit;text-decoration:none}
+  .news-card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+  .news-card b{display:block;margin-top:12px;font-size:14px;line-height:1.5}
+  .news-card:hover b{text-decoration:underline}
+  @media(max-width:760px){.news{grid-template-columns:1fr 1fr}.news-intro{grid-column:1/-1}}
+  @media(max-width:480px){.news{grid-template-columns:1fr}}
+  .market{position:relative;overflow:hidden;border-radius:16px;margin-top:56px;background:#26262b;color:#fff;text-align:center}
+  .market video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .market::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.78)}
+  .market-in{position:relative;z-index:1;padding:64px 40px}
+  .market-item+.market-item{margin-top:56px}
+  .market h4{margin:0;font-size:23px;line-height:1.5;color:#fff}
+  .market h4 em{font-style:normal;color:#ff5a61}
+  .market-item p{margin-top:16px;font-size:14px;font-weight:400;line-height:1.85;color:#ddd}
+  .market-item small{font-size:12px;color:#888;margin-left:4px}
+  .market-end{margin-top:72px;padding-top:40px;border-top:1px solid rgba(255,255,255,.15);font-size:15px;font-weight:700;line-height:1.9}
+  .market .cta{margin-top:32px;border-radius:6px}
+  @media(max-width:560px){.market-in{padding:44px 18px}.market h4{font-size:19px}.market-item p{font-size:13px}.market-end{font-size:13px}}
+  #env .grid{margin-top:36px}
+  #env .grid+h5{margin-top:44px}
+  .cv{margin-top:20px;padding:28px 30px;background:#f8f8f8;border-radius:16px}
+  .cv .cv-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .cv .cv-no{font-size:13px;font-weight:800;color:#fff;background:#c74248;border-radius:999px;padding:3px 10px}
+  .cv .cv-head h5{margin:0;font-size:20px;font-weight:800;color:#111}
+  .cv ul.dot{margin:0}
+  .cv ul.dot li{font-size:15.5px;line-height:1.75;color:#333;margin-top:8px;word-break:keep-all}
+  .cv ul.dot li::marker{color:#c74248}
+  @media (max-width:600px){.cv{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a href="#/home"><img src="assets/logo-name.png" alt="월급쟁이부자들"></a>
+  <nav>
+    <a href="#/home" data-go="home">홈</a>
+    <a href="#/values" data-go="values">팀문화</a>
+    <a href="#/env" data-go="env">근무환경</a>
+    <a href="#/blog" data-go="blog">블로그</a>
+    <a href="#/jobs" data-go="jobs">채용공고</a>
+  </nav>
+</header>
+<main id="top">
+
+<section data-tab="home">
+  <h1>당신이 부자가 되는 곳,<br><em>월급쟁이부자들</em></h1>
+  <p>열심히 살아왔지만<br>내 생활은 나아지지 않고,<br>회사 생활을 10년도 넘게 했지만<br>미래가 보이지 않는 현실.</p>
+  <p>대한민국 모두의 더 나은 삶을 위해<br>우리는 진정성과 실효성을 가지고<br>주거안정과 자산형성 문제를 해결합니다.</p>
+  <a class="cta" href="#/jobs">채용공고 확인하기 →</a>
+</section>
+
+<section data-tab="home">
+  <div class="growth">
+    <h2><span>5년 만에 매출 27배 성장</span></h2>
+    <div class="sub-copy">우리는 기업 가치 1조를 향해<br>빠르게 성장하고 있습니다</div>
+    <svg viewBox="160 94 500 326" role="img" aria-label="2019년부터 2024년까지 매출 27배 성장 그래프">
+      <defs>
+        <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d55" stop-opacity=".9"/><stop offset=".6" stop-color="#c74248" stop-opacity=".35"/><stop offset="1" stop-color="#c74248" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g stroke="#fff" stroke-opacity=".08"><line x1="246" y1="124" x2="246" y2="390"/><line x1="308" y1="124" x2="308" y2="390"/><line x1="369" y1="124" x2="369" y2="390"/><line x1="431" y1="124" x2="431" y2="390"/><line x1="492" y1="124" x2="492" y2="390"/><line x1="554" y1="124" x2="554" y2="390"/><line x1="615" y1="124" x2="615" y2="390"/></g>
+      <path d="M246 389 C270 386 290 384 308 382 S350 379 369 375 C392 368 412 355 431 341 S470 305 492 283 S533 240 554 217 S596 164 615 142 L615 390 L246 390 Z" fill="url(#area)" class="area"/>
+      <path d="M246 389 C270 386 290 384 308 382 S350 379 369 375 C392 368 412 355 431 341 S470 305 492 283 S533 240 554 217 S596 164 615 142" class="line" pathLength="1" fill="none" stroke="#ff5a61" stroke-width="3" stroke-linecap="round"/>
+      <g class="dots" fill="#ff5a61"><circle cx="246" cy="389" r="4"/><circle cx="308" cy="382" r="4"/><circle cx="369" cy="375" r="4"/><circle cx="431" cy="341" r="4"/><circle cx="492" cy="283" r="4"/><circle cx="554" cy="217" r="4"/></g>
+      <circle class="end" cx="615" cy="142" r="11" fill="#ff5a61" opacity=".3"/><circle class="end" cx="615" cy="142" r="5.5" fill="#fff"/>
+      <g fill="#8d8486" font-size="11" text-anchor="middle"><text x="308" y="411">2019</text><text x="369" y="411">2020</text><text x="431" y="411">2021</text><text x="492" y="411">2022</text><text x="554" y="411">2023</text><text x="615" y="411">2024</text></g>
+      <text class="big" x="388" y="245" text-anchor="middle" font-size="76" font-weight="800" fill="#ff5a61" letter-spacing="-2">X27</text>
+    </svg>
+    <dl>
+      <div><dt>월간 트래픽</dt><dd>6,000만+</dd></div>
+      <div><dt>월간 수강생</dt><dd>10,000명+</dd></div>
+      <div><dt>평균 고객만족도</dt><dd>9.9점</dd></div>
+    </dl>
+  </div>
+  <div class="market">
+    <video autoplay muted loop playsinline aria-hidden="true" src="https://image.ninehire.com/homepage/ab90dbc0-5e52-11ed-a76d-e3f798feef58/image/80d16d90-dfec-11f0-b95e-93e90481e93e.mp4"></video>
+    <div class="market-in">
+      <div class="market-item">
+        <h4><em>7000조원</em> 규모 시장에<br>도전하고 있습니다</h4>
+        <p>내집마련은 대한민국에서 가장 중요한 문제입니다. 우리나라 부동산자산 중 주택(주거용 건물 및 부속 토지) 시가총액은 7,710조원입니다. 이는 국가 자산 중 가장 큰 비중을 차지하며, 대한민국 상장기업 시가총액(약 3,300조원)의 2배를 상회합니다. 진출 기업은 시장점유율 0.1% 확보만으로도 기업 가치 7조원에 도달할 수 있습니다. <small>*2025년 기준</small></p>
+      </div>
+      <div class="market-item">
+        <h4>차별화된 <em>플랫폼 비즈니스 모델</em>을<br>제시합니다</h4>
+        <p>우리는 플랫폼 역량을 지속적으로 강화하며, 내집마련과 자산형성에 직결되는 모든 영역에 진출할 토대를 만들고 있습니다. 월급쟁이부자들은 현재 교육콘텐츠, 커뮤니티, 프롭테크 등 다양한 영역에서 차별화된 솔루션 자산을 보유하고 있으며, 일관된 고객 경험 확산을 위해 모든 서비스를 단일 플랫폼을 통해 제공합니다.</p>
+      </div>
+      <div class="market-item">
+        <h4><em>종합 자산형성 플랫폼</em>이란 비전을<br>향하고 있습니다</h4>
+        <p>우리는 대한민국 자산 시장을 혁신하는 1등 기업을 목표로, 월급쟁이의 내집마련과 노후준비의 새로운 패러다임을 제시하고자 합니다. 교육, 커뮤니티, 프롭테크 이외에도 투자 및 운용 관리 등 개인 자산형성 전과정을 아우르는 솔루션을 개발하며, 비즈니스 확장을 거듭해 나갈 예정입니다.</p>
+      </div>
+      <div class="market-end">대한민국에서 가장 신뢰받는 종합 자산형성 플랫폼을<br>함께 완성해 나갈 동료를 기다리고 있습니다.<br>압도적인 규모의 시장에서 실제적인 임팩트를 만들고,<br>빠르게 성장하며, 산업을 재정의하고 싶다면<br>지금이 기회입니다.</div>
+      <a class="cta" href="#/jobs">채용공고 확인하기</a>
+    </div>
+  </div>
+  <img class="photo" src="assets/office-building.jpg" alt="월급쟁이부자들 사옥">
+</section>
+
+<section data-tab="values" id="mission">
+  <h2><em>미션과 비전</em></h2>
+  <div class="mv">
+    <div class="mv-label"><b>미션</b><span>MISSION</span></div>
+    <div>
+      <strong>월급쟁이부자들 구성원들은 월급쟁이의 내집마련과 행복한 노후를 돕기 위해 일하고 배우고 소통한다.</strong>
+      <div class="desc">10년을 일해도 내집마련이 힘들고, 20년의 직장 생활을 해도 노후 준비가 안 되는 현실에 우리는 가슴 아파합니다. 우리는 이 문제를 진정성과 실효성을 가지고 해결하고 싶습니다. 우리는 고객에게 실질적으로 경제 수준이 높아지는 서비스를 제공하고, 고객의 인생이 더 나아질 수 있도록 진심을 다해 일합니다.</div>
+    </div>
+  </div>
+  <div class="mv">
+    <div class="mv-label"><b>비전</b><span>VISION</span></div>
+    <div>
+      <strong>대한민국 1등 경제 콘텐츠 커뮤니티 &amp; 성인교육 &amp; 프롭테크 플랫폼, 종합 자산형성 플랫폼 기업을 만든다.</strong>
+      <div class="desc">우리는 모든 분야에서 국내 1등을 지향합니다. 우리 스스로 팀이 1등에 어울리는지 회고하며 1등이 될 때까지 비현실적인 목표에 맞는 비현실적인 도전을 장려합니다. 스타트업을 1조 가치의 회사로 만드는 것은 어려운 도전입니다. 불가능을 가능하게 만드는 것이 우리의 목표입니다.</div>
+    </div>
+  </div>
+</section>
+
+<section data-tab="values" id="values">
+  <div class="rules-kicker">CORE VALUE</div>
+  <h3>핵심가치 (인재상)</h3>
+  <div class="cv"><div class="cv-head"><span class="cv-no">01</span><h5>극도의 솔직함</h5></div>
+  <ul class="dot"><li>회사 구성원들(리더 및 동료)과 개인적인 관심을 바탕으로 좋은 관계를 맺습니다.</li><li>적극적으로 소통하며 목표 달성 관점으로 극도로 솔직한 의견과 피드백을 제시합니다.</li><li>상대방에게 선의로 말하고, 상대방의 말을 선의로 받아들입니다.</li><li>의견의 격차가 생기더라도 생각의 간극을 좁히기 위해 극도로 솔직하게 끊임없이 소통합니다.</li><li>리더, 동료를 신뢰하며, 리더와 동료에게 신뢰를 지키도록 노력합니다.</li><li>서로 간의 신뢰를 바탕으로 완전한 자아로 회사에 출근하는 것을 지향합니다.</li></ul></div>
+  <div class="cv"><div class="cv-head"><span class="cv-no">02</span><h5>극도의 수준</h5></div>
+  <ul class="dot"><li>1등의 높은 수준을 지향합니다. 좋은 것을 넘어 위대한 것을 추구합니다. (not 토끼 but 호랑이)</li><li>어려운 목표에 대해 불가능하다고 생각하지 않고, 할 수 있다는 자신감을 보여줍니다.</li><li>낮은 수준에서 최선을 다하는 것이 아닌 높은 수준에 걸맞는 극도의 수준으로 실행합니다.</li><li>높은 목표를 달성할 때까지 원씽하고 몰입하고 그릿합니다. 지행평복용훈 하면서 될 때까지 실행합니다. 결국 목표를 달성합니다.</li><li>임팩트가 큰 일을 합니다. 높은 생산성과 퍼포먼스를 추구합니다.</li><li>작은 성공에 만족하지 않고 더 큰 목표를 지향합니다. (Aim higher)</li></ul></div>
+  <div class="cv"><div class="cv-head"><span class="cv-no">03</span><h5>극도의 성장</h5></div>
+  <ul class="dot"><li>성장 레벨에 따라 변화의 필요성을 인지하고, 능동적으로 대응합니다. (그로스마인드)</li><li>성장 과정에서 본인이 스스로 잘하는 점과 부족한 점을 정확하게 파악합니다. (메타인지)</li><li>본인이 맡은 일에 책임감을 가지고 진심으로 대하며, 일 자체에서 재미를 느끼고 스스로 일의 의미를 발견하여 몰입하고 성장합니다.</li><li>원하지 않는 결과가 나왔을 때 감정적으로 대응하지 않고 실수와 실패를 통해 배우며 행동을 수정합니다. (실수+회고=성장)</li><li>리더와 고객의 피드백에 신뢰를 가지고 받아들이며 행동으로 변화하여 성장합니다. (수용성)</li><li>성장(성공)에 필요한 대가를 치르지 않으려고 하거나, 척, 덕, 탓하지 않습니다.</li><li>성과가 나지 않는 상황에서도 실패 원인을 나와 팀 내부에서 찾고, 이를 통해 신뢰 자산을 쌓아갑니다. (신뢰자산)</li></ul></div>
+  <div class="cv"><div class="cv-head"><span class="cv-no">04</span><h5>극도의 협업</h5></div>
+  <ul class="dot"><li>협업 과정에서 참여한 일의 결과에 대해 책임감을 가지고 일합니다. (오너십)</li><li>개인이 아닌 팀과 회사의 목표 달성이 최우선순위가 됩니다. (팀퍼스트)</li><li>회의는 반드시 PAO를 정하고 진행합니다. 시간을 컴팩트하게 설정하고 꼭 필요한 사람만 참여합니다.</li><li>다른 구성원의 의견이 이해되거나 공감되지 않는 경우 호기심으로 물어보고, 의견이 다른 경우 의견 충돌을 장려합니다. 다만 리더가 의사결정할 경우 의사결정에 따릅니다. (Disagree &amp; Commit)</li><li>회의 시 다른 의견을 제시하고, 플레이 시간 안에서는 원팀으로 협업합니다. 빠른 실패와 전술 수정에 따른 성공을 지향합니다. (Disagree &amp; Commit)</li><li>전사가 원팀으로 회사의 목표 달성을 위해 협업합니다. (이끌거나 따르거나 떠나거나)</li><li>팀 간 충돌이 일어나면 팀이 아닌 회사 전체의 이익을 생각하여 의사결정합니다. 서로 협의가 안되면 리더에게 에스컬레이션 합니다. 리더는 팀 간 어려움을 중재하고 해결합니다.</li></ul></div>
+  <div class="cv"><div class="cv-head"><span class="cv-no">05</span><h5>선한 영향력</h5></div>
+  <ul class="dot"><li>월급쟁이의 내집마련과 행복한 노후를 돕는다는 회사의 미션에 공감하며 일을 하며 주변에 선한 영향력을 전합니다. (미션 드리븐)</li><li>어려운 상황에서도 스스로 동기부여할 수 있습니다. (셀프모티베이션)</li><li>회사 또는 팀의 문제가 발생하면 비판이 아닌 먼저 나서서 해결합니다. 혼자 해결할 수 없을 경우 팀의 문제를 리더에게 에스컬레이션 합니다.</li><li>어려운 상황에도 팀에 할 수 있다는 긍정성을 전파합니다.</li><li>리더는 좋은 사람보다 좋은 리더가 되기 위해 노력합니다. 모든 구성원을 업계 최고로 만듭니다.</li><li>회사, 팀의 목표 달성에 대해 부정적인 바이럴을 일으키거나 팀보다 개인이 우선시 하는 사람에게 극도의 솔직함으로 피드백합니다.</li></ul></div>
+  <div class="value">
+  <div class="rules-kicker">WORK RULES</div>
+  <h3>우리가 일하는 방식 6단계</h3>
+  <div class="hanja" aria-label="지 행 평 복 용 훈"><span>知</span><span>行</span><span>評</span><span>復</span><span>用</span><span>訓</span></div>
+  <h5>지(知) 1등의 수준</h5>
+  <ul class="dot"><li>OKR 목표를 달성할 수 있는 전략, 전술, 성공 공식을 알고 있는지 스스로 점검합니다. (메타인지, Not A but B)</li><li>문제 해결 방법을 모른다면 고객, 제품, 기술의 이해도를 높이기 위해 Discovery &amp; Develop해서 답을 집요하게 찾습니다. (Discovery &amp; Develop)</li><li>집요하게 Discovery한 문제 해결 방법을 copy 하지 않고, 본질을 Steal 합니다. (not Copy but Steal)</li><li>목표 달성을 위해 무엇을 해야하는지 initiative를 발견하고 가설을 세웁니다.</li><li>높은 수준의 목표 달성을 위해 어느 수준까지/어떻게 해야 하는지 알고 “행”을 위한 준비를 합니다.</li></ul>
+  <h5>행(行) 원씽, 몰입, 그릿.</h5>
+  <ul class="dot"><li>내가 하는 일의 결과물을 고객의 인생을 바꾸는 작품으로 생각하고, 그 결과물에 책임감을 갖습니다.</li><li>높은 목표를 받아들이고 그 목표를 달성하기 위해 빠르게 실행합니다.</li><li>하면 좋은 10가지보다 큰 임팩트를 만드는 1가지 일에 집중한다. (focus on Impact)</li><li>목표 달성이 될 때까지 그릿을 가지고 꾸준히 열심히 합니다. (한다→꾸준히한다→열심히 한다→잘한다)</li></ul>
+  <h5>평(評) 데이터 드리븐</h5>
+  <ul class="dot"><li>일의 성과를 측정할 수 있는 데이터를 적극적으로 세팅하고 측정하고 평가합니다. (데이터 드리븐)</li><li>OKR 목표를 달성할 수 있는 적정한 input OKR(레버)을 잘 설정합니다. (선행지표)</li><li>결과 데이터에 대해 감정적이기보다는 성장에 대한 밑거름이라는 우호적 태도를 가지고 받아들입니다.</li><li>OKR이 달성되지 않을 경우, 데이터를 통해서 실패원인이 어디서 오는 지 스스로 문제진단을 할 수 있습니다.</li></ul>
+  <h5>복(復) 복기(회고)</h5>
+  <ul class="dot"><li>데이터를 토대로 KR 달성할 수 있는 구체적이고 실행 가능한 이니셔티브를 세울 수 있습니다.</li><li>실패했을 때는 실패를 감정적으로 받아들이지 않고 Core Value, 프로세스, 이니셔티브, 실행 수준을 수정하여 성공할 때까지 다시 도전합니다. 성공했을 때는 프로세스와 성공 목록을 만들어 회사의 DNA로 내재화합니다.</li><li>복기를 통해 만든 새로운 가설을 빠르게 실행으로 옮기며 될 때까지 실행하고, 그릿하며 다시 도전합니다.</li></ul>
+  <h5>용(用) 1등 선수</h5>
+  <ul class="dot"><li>팀에 부여된 OKR 또는 가중목을 달성합니다.</li><li>회사와 팀의 OKR 달성에 기여하며, 기복 없이 꾸준히 높은 수준의 성과를 냅니다.</li><li>목표를 달성하면 매뉴얼로 만들고, 성공 공식을 전파합니다.</li></ul>
+  <h5>훈(訓) 1등 선수 양성</h5>
+  <ul class="dot"><li>본인이 1등 선수가 되면 동료 및 후배를 위해 선의를 갖고 아낌없이 나누며 성장을 돕습니다.</li><li>동료와 후배에게 최고 수준을 요구하고 최고 수준의 결과를 내도록 돕습니다.</li><li>일의 시스템을 만들고, 높은 퍼포먼스를 유지하되 동료들이 더 쉽게 할 수 있도록 매뉴얼을 만듭니다.</li></ul>
+  </div>
+</section>
+
+<section data-tab="env" id="env">
+  <div class="rules-kicker">BENEFIT</div>
+  <h3>월급쟁이부자들은 모든 구성원이 업무에만 몰입하며<br>비즈니스 임팩트를 낼 수 있는 최적의 근무환경을 제공합니다</h3>
+  <div class="grid">
+    <img loading="lazy" src="assets/office-03.jpg" alt="1층 로비">
+    <img loading="lazy" src="assets/office-07.jpg" alt="라운지">
+  </div>
+  <h5>최고의 업무 환경을 제공합니다</h5>
+  <ul class="dot">
+    <li>개인법인카드 지급<ul><li>월부의 모든 구성원은 법인카드로 점심/저녁 식사를 지원 받습니다.</li><li>미팅을 포함한 외근에서도 법인카드를 사용할 수 있습니다.</li></ul></li>
+    <li>Coffee&amp;Snack 라운지 운영<ul><li>바쁜 출근시간, 아침 식사를 거른 분들을 위해 드실 수 있는 대용품들이 준비되어 있습니다.</li><li>업무 중 출출할 때 드실 수 있는 간식이 구비되어 있습니다.</li><li>매일 아침 맛있는 커피와 함께 업무를 시작하실 수 있습니다.</li></ul></li>
+    <li>최신형 업무 장비 지원<ul><li>업무에 필요한 최신형 맥북 등 고가의 업무 장비를 지원합니다.</li></ul></li>
+    <li>다양한 업무 프로그램 및 툴 지원<ul><li>개발, 디자인, AI 툴 등 다양한 업무툴을 활용할 수 있도록 지원합니다.</li></ul></li>
+  </ul>
+  <div class="grid">
+    <img loading="lazy" src="assets/office-13.jpg" alt="카페 좌석">
+    <img loading="lazy" src="assets/office-19.jpg" alt="촬영 스튜디오">
+  </div>
+  <h5>개인 생활에 활력을 더합니다</h5>
+  <ul class="dot">
+    <li>편한 출퇴근<ul><li>역삼역에서 단 3분 거리, 쾌적한 단독 사옥을 사용하고 있습니다.</li></ul></li>
+    <li>시차출퇴근제 운영<ul><li>출퇴근에 많은 시간이 걸리거나 아침에 급한 일이 생겨도 괜찮아요. 8~10시 중에서 자유롭게 출근할 수 있습니다.</li></ul></li>
+    <li>결혼 및 출산 축하<ul><li>새로운 가정을 이루는 것, 새로운 생명이 태어나는 일은 모두에게 축하받을만한 일입니다.</li><li>결혼축하금, 출산축하금을 지원해드리고 있습니다.</li></ul></li>
+    <li>경조사 지원<ul><li>본인과 가족의 경조사를 원활하게 치를 수 있도록, 월부에서는 예를 표하고 있습니다.</li></ul></li>
+    <li>자유로운 휴가사용<ul><li>잠시 휴식이 필요할 때, 자유롭게 휴가를 쓸 수 있습니다.</li></ul></li>
+    <li>장기근속휴가를 지원<ul><li>3년, 5년 근속마다 장기휴가가 지원 됩니다.</li></ul></li>
+  </ul>
+  <div class="grid">
+    <img loading="lazy" src="assets/office-21.jpg" alt="회의실">
+    <img loading="lazy" src="assets/office-15.jpg" alt="강의장">
+  </div>
+  <h5>높은 인재밀도를 유지하고, 구성원의 성장을 지원합니다.</h5>
+  <ul class="dot">
+    <li>멘토/버디 제도 운영<ul><li>멘토와 버디는 다른 사람을 돕는 일에 진심입니다. 소프트랜딩을 위해 어떤 고민이라도 나눠주길 기다리고 있습니다.</li></ul></li>
+    <li>반기 워크샵<ul><li>더 좋은 성과와 소통을 위해 반기마다 함께 워크샵을 떠납니다.</li></ul></li>
+    <li>최고의 복지는 최고의 동료<ul><li>대기업과 스타트업에서 성공을 경험한 동료들이 많습니다.</li><li>우리는 높은 인재 밀도를 위해 유연하고 자율적인 분위기를 유지합니다.</li></ul></li>
+    <li>매월 사내 독서모임을 위한 도서 지원</li>
+  </ul>
+</section>
+
+<section data-tab="blog" id="blog">
+  <div class="rules-kicker">BLOG</div>
+  <h3 class="crew-title">월급쟁이부자들의<br>성장을 만들어 가는 사람들</h3>
+  <div class="crew big">
+    <a class="person" href="https://recruit.weolbu.com/interview_ceo" target="_blank" rel="noopener">
+      <img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F1d932780-d5b7-11f0-814a-2b330a0fe2c7.png&amp;w=1080&amp;q=85" alt="CEO 이정환">
+      <strong>27배 매출 성장, 영업이익률 55% 동시 달성한 월급쟁이부자들의 넥스트 챕터</strong>
+      <span><b>CEO</b> 이정환</span>
+    </a>
+    <a class="person" href="https://recruit.weolbu.com/interview_cto_new" target="_blank" rel="noopener">
+      <img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2Fc319c5f0-69fb-11f1-a5c3-9dc32e611e4f.png&amp;w=1080&amp;q=85" alt="CTO 김상효">
+      <strong>“새로운 워크프레임을 확보할 겁니다” 월급쟁이부자들 CTO가 그리는 AX 로드맵</strong>
+      <span><b>CTO</b> 김상효</span>
+    </a>
+  </div>
+  <div class="crew small">
+    <a class="person" href="https://recruit.weolbu.com/interview_betl" target="_blank" rel="noopener">
+      <img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F9f72f940-7b6d-11f1-a33a-5ddbb5e367bd.jpeg&amp;w=1080&amp;q=85" alt="BE Tech Lead 서희륜">
+      <strong>“AX 시대의 엔지니어는, 문제에 더 깊게 몰입해야 합니다”</strong>
+      <span><b>BE Tech Lead</b> 서희륜</span>
+    </a>
+    <a class="person" href="https://recruit.weolbu.com/interview_pm" target="_blank" rel="noopener">
+      <img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2Fcb2b6430-8709-11f1-85e8-53166c0c6c9b.png&amp;w=1080&amp;q=85" alt="Product Manager 이주혁">
+      <strong>“누군가 꿈을 꾸면, 현실로 만들어주는 사람이고 싶어요”</strong>
+      <span><b>Product Manager</b> 이주혁</span>
+    </a>
+    <a class="person" href="https://recruit.weolbu.com/interview_classlead" target="_blank" rel="noopener">
+      <img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2Fc749e270-e67b-11f1-beab-c350f3dff7a2.png&amp;w=1080&amp;q=85" alt="Class Team Lead 김지연">
+      <strong>고객 성공을 통해 교육 프로덕트의 가능성을 확장한다는 것</strong>
+      <span><b>Class Team Lead</b> 김지연</span>
+    </a>
+    <a class="person" href="https://recruit.weolbu.com/interview_contentpd" target="_blank" rel="noopener">
+      <img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F65f14580-e67c-11f1-bab5-eb3afafcac77.png&amp;w=1080&amp;q=85" alt="Content PD 정다영">
+      <strong>“조회수 너머 임팩트를 만듭니다” 억대 매출 기여자로 거듭난 기획PD</strong>
+      <span><b>Content PD</b> 정다영</span>
+    </a>
+  </div>
+  <div class="wide">
+  <h3>차별화된 문화와 브랜드 경험을 만드는 과정</h3>
+  <div class="posts">
+    <a class="post" href="https://recruit.weolbu.com/blog_brandculture_2" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2Fde942b30-41e3-11f1-89d9-cb559ed759c0.png&amp;w=1080&amp;q=85" alt=""><p><span>Culture</span> AI 기반 능동적 문제 해결.. 주니어 BA의 UTM 생성기 개발 과정</p></a>
+    <a class="post" href="https://recruit.weolbu.com/blog_brandculture_1" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F7af7ea90-3d28-11f1-8af1-dbdebbc3d13e.png&amp;w=1080&amp;q=85" alt=""><p><span>Culture</span> AI Native 주니어들의 주도적 문제 해결 기록</p></a>
+    <a class="post" href="https://recruit.weolbu.com/blog_brand_1" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2Fa509a540-1e91-11f1-a6a5-0bd38c2e3fa7.png&amp;w=1080&amp;q=85" alt=""><p><span>Column</span> 혁신을 말하면서 왜 강의나 부동산중개 같은 뻔한 도메인만 고집하나요?</p></a>
+  </div>
+  <div class="tech-head"><h3>기술 중심의 문제 해결 여정</h3><a class="pill" href="https://medium.com/weolbu" target="_blank" rel="noopener">Weolbu Tech Blog 바로가기</a></div>
+  <div class="posts">
+    <a class="post" href="https://medium.com/weolbu/%ED%81%B4%EB%A1%9C%EB%93%9C-%EC%BD%94%EB%93%9C%EC%99%80-sdd%EB%A1%9C-%ED%95%9C-%EB%8B%AC-%EB%A7%8C%EC%97%90-%EC%82%AC%EB%82%B4-%ED%83%9C%EC%8A%A4%ED%81%AC-%EB%A7%A4%EB%8B%88%EC%A0%80-%EB%A7%8C%EB%93%A4%EA%B8%B0-dc2dd904fcb8" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F6cb91280-8a24-11f1-85e8-53166c0c6c9b.png&amp;w=1080&amp;q=85" alt=""><p><span>Tech</span> 클로드 코드와 SDD로 한 달 만에 사내 태스크 매니저 만들기</p></a>
+    <a class="post" href="https://medium.com/weolbu/%EB%B2%84%EA%B7%B8-%EC%A0%9C%EB%B3%B4%EA%B0%80-3%EB%B0%B0-%EB%B9%A8%EB%9D%BC%EC%A7%84-%EC%9D%B4%EC%9C%A0-%EC%9D%B4%EC%8A%88-%EB%A6%AC%ED%8F%AC%ED%8A%B8-%EB%8F%84%EA%B5%AC-%EB%B9%84%EC%BD%98-%EA%B0%9C%EB%B0%9C%EA%B8%B0-a3b962fdc9c3" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F77d94180-80ec-11f1-a8ac-03afb8381b18.png&amp;w=1080&amp;q=85" alt=""><p><span>Tech</span> 버그 제보가 3배 빨라진 이유 - 이슈 리포트 도구, 비콘 개발기</p></a>
+    <a class="post" href="https://medium.com/weolbu/%EC%9B%94%EA%B8%89%EC%9F%81%EC%9D%B4%EB%B6%80%EC%9E%90%EB%93%A4-%EC%A4%91%EA%B0%9C-%EC%84%9C%EB%B9%84%EC%8A%A4-db-%EB%B6%84%EB%A6%AC-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%AC%B4%EC%A4%91%EB%8B%A8-dualwrite-%EC%A0%84%ED%99%98-%EC%9D%B4%EC%95%BC%EA%B8%B0-7181475426f3" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F500315e0-80ed-11f1-a8ac-03afb8381b18.png&amp;w=1080&amp;q=85" alt=""><p><span>Tech</span> DB 분리 프로젝트: 무중단 DualWrite 전환 이야기</p></a>
+    <a class="post" href="https://medium.com/weolbu/%EC%9B%94%EA%B8%89%EC%9F%81%EC%9D%B4%EB%B6%80%EC%9E%90%EB%93%A4-%EC%B1%84%ED%8C%85-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-s3-lambda-cffd6acff899" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F451d35b0-80ee-11f1-8e72-3174c56908bf.png&amp;w=1080&amp;q=85" alt=""><p><span>Tech</span> 채팅 썸네일 이미지 처리 아키텍처 (S3 + Lambda)</p></a>
+  </div>
+  </div>
+</section>
+
+<section data-tab="jobs" id="journey">
+  <h2>월부 <em>합류 여정</em></h2>
+  <div class="fit">
+    <div>월부에서 가장 중요하게 생각하는 요소들입니다.</div>
+    <ol>
+      <li>다른 사람들을 적극적으로 돕고 배려하며 회사에 긍정적인 영향을 줍니다.</li>
+      <li>내 분야의 1등 수준을 알고, 압도적인 1등이 되기 위해 몰입합니다.</li>
+      <li>회사의 미션과 비전에 공감하고 헌신하며 동료들과 좋은 관계를 유지합니다.</li>
+      <li>피드백을 적극적으로 요청하고 솔직하게 피드백하며, 생각의 격차를 줄이려 노력합니다.</li>
+      <li>압도적인 노력으로 최고가 되는 과정에서도 변화에 능동적으로 대응합니다.</li>
+    </ol>
+    <div><b>5가지 모두에 해당되었다면 아래의 여정을 시작해보세요.</b> 어떤 내용인지 잘 기억나지 않으신다면, 아래 버튼을 통해 다시 한 번 읽어보셔도 좋습니다.</div>
+    <a class="again" href="#/values">💡 핵심가치 다시 보기</a>
+  </div>
+  <ol class="steps">
+    <li><span>서류<br>접수</span></li>
+    <li><span>전화<br>인터뷰</span></li>
+    <li><span>직무<br>인터뷰</span></li>
+    <li><span>컬쳐핏<br>인터뷰</span></li>
+    <li><span>최종<br>입사</span></li>
+  </ol>
+  <div class="note">* 합류 여정은 상황에 따라 다소 변동 될 수 있습니다.</div>
+  <div class="faq stages">
+    <details open><summary>1. 서류 접수</summary>
+      <b>작성 Tip</b>
+      <ul>
+        <li>지원서 양식은 자유입니다. 자신을 잘 나타낼 수 있는 것들을 담아주세요.</li>
+        <li>단순한 경험 나열보다는 구체적인 성공 경험과 그 과정에서의 고민 내용을 알려주세요.</li>
+        <li>실패할 수 있지만, 어떻게 회고와 복기 과정을 거쳤는지가 중요합니다.</li>
+        <li>프로젝트 경험은 각 단계별 자신의 참여도를 함께 적어주세요.</li>
+        <li>개발직군은 자신의 기술스택 혹은 도메인을 적어주시면 좋습니다.</li>
+      </ul>
+    </details>
+    <details><summary>2. 인터뷰</summary>
+      <ul>
+        <li>지원자분께서 가진 경험과 역량에 대해 나누는 자리로, 인터뷰어와 약 1시간 동안 이야기를 나눕니다.</li>
+        <li>포지션별 담당 업무, 자격 요건 등과 관련해 지원자분들의 커리어와 역량에 대해 자세히 알고 싶습니다. 최대한 구체적으로 설명해주신다면, 더욱 발전적인 자리가 될 수 있습니다.</li>
+        <li>저희가 궁금한 것들을 모두 여쭤본 다음, 월부와 직무에 대해 궁금한 부분을 확인하실 수 있는 시간을 충분히 드리고 있습니다.</li>
+        <li>직무에 따라 사전 과제 전형이 진행되는 경우가 있습니다. 지원자분의 역량과 지금까지의 경험을 가장 잘 표현하실 수 있는 시간입니다. 재직 중인 경우에도 업무에 방해되지 않도록 충분한 시간을 드리고 있습니다.</li>
+      </ul>
+    </details>
+    <details><summary>3. 최종 합격</summary>
+      <ul>
+        <li>공식 Offer letter를 통해 보상 패키지를 안내 드리며, 입사일자를 조율합니다.</li>
+        <li>모든 단계를 마무리 한 후, 최종 합격 메일을 보내드리고 있습니다.</li>
+        <li>사전 동의를 구한 후 레퍼런스 체크를 진행할 수 있습니다.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section data-tab="jobs" id="jobs">
+  <h2>지금 <em>채용 중</em>이에요</h2>
+  <a class="job" href="https://recruit.weolbu.com/job_posting/S8XX0UES" target="_blank" rel="noopener"><b>유튜브 PD</b><em>채용 시 마감</em><span><i>Marketing</i><i>경력 1년 이상</i><i>정규직</i></span></a>
+  <a class="job" href="https://recruit.weolbu.com/job_posting/y2t5VGMs" target="_blank" rel="noopener"><b>Content Marketer(SNS)</b><em>채용 시 마감</em><span><i>Marketing</i><i>정규직</i></span></a>
+  <a class="job" href="https://recruit.weolbu.com/job_posting/CUP076yM" target="_blank" rel="noopener"><b>CS 운영 매니저 (주니어/신입 가능)</b><em>채용 시 마감</em><span><i>CX</i><i>정규직</i></span></a>
+  <a class="job" href="https://recruit.weolbu.com/job_posting/xJeGY3u8" target="_blank" rel="noopener"><b>CX Manager</b><em>채용 시 마감</em><span><i>CX</i><i>정규직</i><i>월급쟁이부자들 본사</i></span></a>
+  <a class="job" href="https://recruit.weolbu.com/job_posting/98flcA4s" target="_blank" rel="noopener"><b>HR/GA assistant</b><em>채용 시 마감</em><span><i>HR</i><i>계약직</i><i>월급쟁이부자들 본사</i></span></a>
+  <a class="job" href="https://recruit.weolbu.com/job_posting/WJp4NX1b" target="_blank" rel="noopener"><b>상시 인재 Pool 등록</b><em>채용 시 마감</em><span><i>상시 모집</i></span></a>
+</section>
+
+<section data-tab="home">
+  <div class="news">
+    <div class="news-intro">
+      <h3>대한민국 1등<br><em>종합 자산형성 플랫폼</em></h3>
+      <strong>우리는 더 커다란 비전을 실현합니다.</strong>
+      <p>고객들에게 가장 필요한 서비스를 만들어 가며<br>구성원들에게도 진심인 월급쟁이부자들.</p>
+      <p>어떤 기업도 도전하지 못한 실효적인 해결책을<br>만들어가는 가치에 함께 해주세요.</p>
+      <a class="pill" href="https://recruit.weolbu.com/newsroom" target="_blank" rel="noopener">뉴스룸 더보기</a>
+    </div>
+    <a class="news-card" href="https://recruit.weolbu.com/newsroom_business" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F9fe609a0-33e0-11f1-9800-5d0bf656e716.png&amp;w=1080&amp;q=85" alt=""><b>지난달 주식 카테고리 교육 수강생 4.2배 증가</b></a>
+    <a class="news-card" href="https://recruit.weolbu.com/newsroom_business" target="_blank" rel="noopener"><img loading="lazy" src="https://recruit.weolbu.com/_next/image?url=https%3A%2F%2Fimage.ninehire.com%2Fhomepage%2Fab90dbc0-5e52-11ed-a76d-e3f798feef58%2Fimage%2F482307b0-d9a2-11f0-814a-2b330a0fe2c7.jpg&amp;w=1080&amp;q=85" alt=""><b>월급쟁이부자들, 커뮤니티 트래픽 6000만 돌파</b></a>
+  </div>
+</section>
+
+<section data-tab="home">
+  <div class="join">
+    <div class="join-text">
+      <div class="join-lead">좋아하는 일만 하면서<br>내집마련과 노후 준비를 할 수 있는</div>
+      <img class="join-logo" src="assets/logo-name.png" alt="월급쟁이부자들">
+      <div>월부의 비전과 미션에 동의하고<br>성장을 돕는다면, 월부는 직원의 성장에도<br>적극적인 지원을 아끼지 않습니다.</div>
+      <div>앞으로 더 많은 사람들의 인생을 바꾸기 위해<br>앞으로 더 많은 사람들의 내 집 마련과 행복한 노후를 돕기 위해</div>
+      <div>월부와 함께 성장하며 누군가의 꿈과 비전을 현실로 만드는<br>귀중한 가치를 함께할 동료를 적극적으로 채용하고 있으니<br>주저 말고 지원해주세요.</div>
+      <a class="cta" href="#/jobs">채용공고 확인하기</a>
+    </div>
+  </div>
+</section>
+
+<footer>월급쟁이부자들(주) · 대표이사 이정환<br>서울시 강남구 역삼로17길 57 · recruit@weolbu.com<br>사업자등록번호 321-86-00842</footer>
+</main>
+<script>
+(function(){
+  var panels = document.querySelectorAll('section[data-tab]');
+  var links = document.querySelectorAll('.topbar nav a');
+  function show(){
+    var key = location.hash.replace('#/','');
+    if(!document.querySelector('section[data-tab~="'+key+'"]')) key = 'home';
+    var first = true;
+    panels.forEach(function(el){
+      var on = el.dataset.tab.split(" ").indexOf(key) > -1;
+      el.classList.toggle('show', on);
+      el.classList.toggle('first', on && first);
+      if(on) first = false;
+    });
+    links.forEach(function(a){
+      var on = a.dataset.go === key;
+      a.classList.toggle('on', on);
+      if(on) a.scrollIntoView({block:'nearest', inline:'nearest'});
+    });
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+<script>
+(function(){
+  var bar = document.querySelector('.progress'), top = document.querySelector('.topbar');
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
+    top.classList.toggle('scrolled', scrollY > 8);
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('hashchange', onScroll);
+  onScroll();
+
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('anim');
+
+  var q = 'main h1, main h2, main h3, main p, main section > ul, main .desc, main h5, main .hanja, main .rules-kicker, main .mv, main .voice, main .person, main .grid img, main .iv, main details, main .growth, main .fit > div, main .fit li, main .steps li, main .note, main .cta, main .photo, main .links, main .post, main .job, main .market-item, main .market-end, main .join, main .news-intro, main .news-card';
+  var all = Array.prototype.slice.call(document.querySelectorAll(q));
+  var items = all.filter(function(el){
+    if(el.closest('details:not(:scope)') && el.tagName !== 'DETAILS') return false;
+    return !all.some(function(o){ return o !== el && o.contains(el); });
+  });
+  var io = new IntersectionObserver(function(entries){
+    var n = 0;
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, delay = Math.min(n++, 6) * 110;
+      io.unobserve(el);
+      el.style.transitionDelay = delay + 'ms';
+      el.classList.add('in');
+      setTimeout(function(){ el.classList.remove('rv','in'); el.style.transitionDelay = ''; }, delay + 800);
+    });
+  }, {threshold:.12});
+  items.forEach(function(el){ el.classList.add('rv'); io.observe(el); });
+
+  var card = document.querySelector('.growth');
+  if(!card) return;
+  var nums = Array.prototype.slice.call(card.querySelectorAll('dd, .big'));
+  var go = new IntersectionObserver(function(entries){
+    if(!entries[0].isIntersecting) return;
+    go.disconnect();
+    card.classList.add('play');
+    nums.forEach(function(el){
+      var full = el.textContent, m = full.match(/^(\D*)([\d,.]+)(.*)$/);
+      if(!m) return;
+      var end = parseFloat(m[2].replace(/,/g,'')), dec = m[2].indexOf('.') > -1 ? 1 : 0, t0 = null;
+      function step(t){
+        if(t0 === null) t0 = t;
+        var k = Math.min((t - t0) / 1600, 1), v = end * (1 - Math.pow(1 - k, 3));
+        el.textContent = k < 1 ? m[1] + v.toLocaleString('en-US', {minimumFractionDigits:dec, maximumFractionDigits:dec}) + m[3] : full;
+        if(k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.3});
+  go.observe(card);
+})();
+</script>
+</body>
+</html>
